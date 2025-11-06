@@ -1,0 +1,61 @@
+<div class="modal-backdrop" *ngIf="visible">
+  <div class="modal glass animate">
+    <div class="modal-header">
+      <h2>➕ Nuevo producto</h2>
+      <button class="close-btn" (click)="cerrar()">×</button>
+    </div>
+
+    <form (ngSubmit)="guardar()" #formProducto="ngForm">
+      <div class="form-group">
+        <label>Nombre</label>
+        <input
+          type="text"
+          [(ngModel)]="producto.nombre"
+          name="nombre"
+          required
+          placeholder="Ej. Laptop HP Envy"
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Descripción</label>
+        <textarea
+          [(ngModel)]="producto.descripcion"
+          name="descripcion"
+          rows="3"
+          placeholder="Escribe una breve descripción..."
+        ></textarea>
+      </div>
+
+      <div class="form-inline">
+        <div class="form-group small">
+          <label>Cantidad</label>
+          <input
+            type="number"
+            [(ngModel)]="producto.cantidad"
+            name="cantidad"
+            required
+            min="0"
+          />
+        </div>
+
+        <div class="form-group small">
+          <label>Precio (S/)</label>
+          <input
+            type="number"
+            step="0.01"
+            [(ngModel)]="producto.precio"
+            name="precio"
+            required
+            min="0"
+          />
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn cancel" (click)="cerrar()">Cancelar</button>
+        <button type="submit" class="btn save">Guardar</button>
+      </div>
+    </form>
+  </div>
+</div>

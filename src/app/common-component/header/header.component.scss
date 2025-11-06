@@ -1,0 +1,14 @@
+.header {
+  height: 60px;
+  background-color: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+
+  .user {
+    font-weight: 500;
+    color: #334155;
+  }
+}

@@ -1,0 +1,256 @@
+/* 🎨 Estilo general (modo claro elegante) */
+.layout {
+  display: flex;
+  height: 100vh;
+  background: #f4f6f8;
+  color: #222;
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.content {
+  flex: 1;
+  padding: 1.5rem;
+  overflow-y: auto;
+}
+
+/* 🔹 Efecto Glass Light */
+.glass {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* 🔹 Toolbar mejorada */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap; /* Responsivo */
+  gap: 1rem;
+}
+
+.toolbar h2 {
+  font-weight: 600;
+  color: #222;
+  margin: 0;
+}
+
+/* 🔹 Contenedor de acciones (alineación moderna) */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem; /* Espacio entre buscador y botón */
+}
+
+/* 🔹 Contenedor del buscador */
+.search-wrapper {
+  position: relative;
+}
+
+.search-input {
+  padding: 0.6rem 1rem 0.6rem 2.2rem;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.9);
+  color: #333;
+  width: 260px;
+  transition: 0.25s;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.search-input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+}
+
+/* 🔹 Ícono de lupa embebido */
+.search-wrapper::before {
+  content: "🔍";
+  position: absolute;
+  left: 0.7rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.1rem;
+  opacity: 0.6;
+}
+
+/* 🔹 Botón principal mejorado */
+.btn.primary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #007bff 0%, #00b4d8 100%);
+  color: white;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.3px;
+  padding: 0.7rem 1.4rem;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 15px rgba(0, 123, 255, 0.25),
+              inset 0 1px 1px rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(6px);
+  min-width: 165px;
+  justify-content: center;
+}
+
+/* Hover moderno con resplandor */
+.btn.primary:hover {
+  background: linear-gradient(135deg, #0096ff 0%, #00c6ff 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 140, 255, 0.35);
+}
+
+/* Click (active) */
+.btn.primary:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(0, 123, 255, 0.25);
+}
+
+/* Ícono más definido */
+.btn.primary span {
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+
+
+/* 🔹 Tabla */
+.table-container {
+  padding: 1rem;
+  overflow-x: auto;
+}
+
+.product-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.product-table th,
+.product-table td {
+  padding: 0.8rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.product-table th {
+  background: rgba(240, 240, 240, 0.8);
+  font-weight: 600;
+  color: #333;
+}
+
+.product-table tr:hover {
+  background: rgba(0, 0, 0, 0.04);
+  transition: 0.15s;
+}
+
+/* 🔹 Menú de tres puntos */
+.menu-container {
+  position: relative;
+  display: inline-block;
+}
+
+.menu-btn {
+  background: transparent;
+  border: none;
+  color: #444;
+  font-size: 1.4rem;
+  cursor: pointer;
+  padding: 0.3rem 0.6rem;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
+.menu-btn:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+/* Menú desplegable */
+.menu {
+  position: absolute;
+  right: 0;
+  top: 120%;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  min-width: 130px;
+  animation: fadeIn 0.15s ease-in;
+  z-index: 10;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* Items del menú */
+.menu-item {
+  background: transparent;
+  border: none;
+  color: #333;
+  padding: 0.7rem 1rem;
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.2s, color 0.2s;
+}
+
+.menu-item:hover {
+  background: rgba(0, 123, 255, 0.1);
+  color: #007bff;
+}
+
+.menu-item.delete:hover {
+  background: rgba(255, 0, 0, 0.08);
+  color: #e53935;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 🔹 Paginador */
+.pagination {
+  margin-top: 1rem;
+  padding: 0.8rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+.page-info {
+  color: #555;
+  font-weight: 500;
+}
+
+/* 🔹 Estados */
+.loading,
+.no-data {
+  text-align: center;
+  padding: 2rem;
+  font-size: 1.2rem;
+  opacity: 0.8;
+  color: #666;
+}

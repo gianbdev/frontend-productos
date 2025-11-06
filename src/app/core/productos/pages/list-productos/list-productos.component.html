@@ -1,0 +1,81 @@
+<div class="layout">
+  <app-sidebar></app-sidebar>
+
+  <div class="main">
+    <app-header></app-header>
+
+    <div class="content">
+      <!-- Toolbar -->
+      <div class="toolbar glass">
+        <h2>🛒 Listado de Productos</h2>
+
+        <div class="actions">
+          <div class="search-wrapper">
+            <input type="text" [(ngModel)]="filtro" (input)="filtrar()" placeholder="Buscar producto..."
+              class="search-input" />
+          </div>
+
+          <button class="btn primary" (click)="abrirFormulario()">
+            ＋ Nuevo producto
+          </button>
+        </div>
+      </div>
+      <!-- Tabla de productos -->
+      <div class="table-container glass" *ngIf="!cargando; else loading">
+        <table class="product-table" *ngIf="productosFiltrados.length > 0; else noData">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Descripción</th>
+              <th>Cantidad</th>
+              <th>Precio (S/)</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let p of productosFiltrados">
+              <td>{{ p.productoId }}</td>
+              <td>{{ p.nombre }}</td>
+              <td>{{ p.descripcion }}</td>
+              <td>{{ p.cantidad }}</td>
+              <td>{{ p.precio | number: '1.2-2' }}</td>
+              <td class="acciones">
+                <div class="menu-container">
+                  <button class="menu-btn" (click)="toggleMenu(p.productoId)">⋮</button>
+
+                  <div class="menu" *ngIf="menuAbierto === p.productoId">
+                    <button class="menu-item" (click)="editarProducto(p)">✏️ Editar</button>
+                    <button class="menu-item delete" (click)="eliminarProducto(p.productoId)">🗑️ Eliminar</button>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="pagination glass" *ngIf="totalPaginas > 1 && !filtro">
+          <button class="btn nav" [disabled]="paginaActual === 1" (click)="cambiarPagina(paginaActual - 1)">
+            ⬅ Anterior
+          </button>
+          <span class="page-info">Página {{ paginaActual }} de {{ totalPaginas }}</span>
+          <button class="btn nav" [disabled]="paginaActual === totalPaginas" (click)="cambiarPagina(paginaActual + 1)">
+            Siguiente ➡
+          </button>
+        </div>
+      </div>
+      <ng-template #loading>
+        <div class="loading glass">Cargando productos...</div>
+      </ng-template>
+      <ng-template #noData>
+        <div class="no-data glass">No se encontraron productos.</div>
+      </ng-template>
+    </div>
+  </div>
+  <!-- Formulario modal -->
+  <app-form-productos [visible]="mostrarFormulario" [producto]="productoSeleccionado" (onClose)="cerrarFormulario()"
+    ></app-form-productos>
+
+  <app-edit-formularioproductos [visible]="mostrarEditar" [producto]="productoSeleccionado"
+    (onClose)="mostrarEditar = false" (onUpdated)="obtenerProductos()"></app-edit-formularioproductos>
+
+</div>
