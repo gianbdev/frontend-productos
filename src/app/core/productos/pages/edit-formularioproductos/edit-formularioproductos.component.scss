@@ -157,3 +157,13 @@
 .btn.save:active {
   transform: scale(0.98);
 }
+
+input.invalid, textarea.invalid {
+  border: 1px solid #e74c3c;
+  background-color: #fff6f6;
+}
+
+.error small {
+  color: #e74c3c;
+  font-size: 12px;
+}

@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, NgForm } from '@angular/forms';
 import Swal from 'sweetalert2';
 import { ProductoService } from '../../../../shared/service/producto.service';
 import { Producto } from '../../../../shared/model/producto';
@@ -13,7 +13,7 @@ import { Producto } from '../../../../shared/model/producto';
   styleUrl: './form-productos.component.scss'
 })
 export class FormProductosComponent {
-  @Input() visible = false;
+   @Input() visible = false;
   @Input() producto: Producto = {
     productoId: 0,
     nombre: '',
@@ -22,22 +22,26 @@ export class FormProductosComponent {
     precio: 0
   };
   @Output() onClose = new EventEmitter<void>();
-  @Output() onSaved = new EventEmitter<void>(); // ← para refrescar el listado
+  @Output() onSaved = new EventEmitter<void>();
 
   cargando = false;
 
-  constructor(private productoService: ProductoService) { }
+  constructor(private productoService: ProductoService) {}
 
   cerrar() {
     this.onClose.emit();
   }
 
-  guardar() {
-    if (!this.producto.nombre || this.producto.cantidad < 0 || this.producto.precio < 0) {
+  guardar(form: NgForm) {
+    // 🚫 Validación previa antes del envío
+    if (form.invalid) {
+      Object.values(form.controls).forEach(control => {
+        control.markAsTouched();
+      });
       Swal.fire({
         icon: 'warning',
-        title: 'Campos incompletos',
-        text: 'Por favor, completa los campos correctamente.',
+        title: 'Formulario incompleto',
+        text: 'Por favor, corrige los errores antes de continuar.',
         confirmButtonColor: '#007bff'
       });
       return;
@@ -51,24 +55,21 @@ export class FormProductosComponent {
       : this.productoService.updateProducto(this.producto.productoId, this.producto);
 
     peticion.subscribe({
-      next: (res) => {
+      next: () => {
         this.cargando = false;
-
         Swal.fire({
           icon: 'success',
-          title: esNuevo ? 'Producto registrado' : 'Producto actualizado',
+          title: 'Producto registrado',
           text: 'Los cambios se han guardado correctamente.',
           timer: 2000,
           showConfirmButton: false
         });
-
-        this.onSaved.emit(); // ← notifica al listado que debe recargar
+        this.onSaved.emit();
         this.cerrar();
       },
       error: (err) => {
         this.cargando = false;
         console.error(err);
-
         Swal.fire({
           icon: 'error',
           title: 'Error al guardar',
